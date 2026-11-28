@@ -1,0 +1,36 @@
+/* Scoped adapters preserve the existing card geometry and theme surfaces. */
+.rb-cert-host,.rb-certificate-content { display:contents; }
+main .cert-card[data-rb-spotlight]::after { display:none; }
+main .rb-certificate-spotlight.spotlight-card {
+  display:flex; flex:1; flex-direction:column; min-width:0; padding:0;
+  border-radius:inherit; background:var(--s); box-shadow:none;
+}
+[data-theme="dark"] main .rb-certificate-spotlight.spotlight-card { background:#111d30; }
+.rb-certificate-spotlight > .spotlight-card__border { opacity:.3; }
+.rb-certificate-spotlight .cert-thumb,.rb-certificate-spotlight .cert-card-body { position:relative; }
+.project-real-preview > a[data-rb-tilt] { position:relative; aspect-ratio:16/9; }
+.rb-tilt-host { position:absolute; inset:0; }
+.rb-featured-tilt,.rb-tilt-content { width:100%; height:100%; }
+main .project-card .rb-tilt-content img { width:100%; height:100%; aspect-ratio:auto; border:0; }
+[data-project-gallery] { position:relative; }
+.rb-gallery-host { min-width:0; }
+[data-project-gallery]:not(.rb-gallery-active) .rb-gallery-host {
+  position:absolute; inset:0; visibility:hidden; pointer-events:none;
+}
+.rb-gallery-active > .gallery-track,.rb-gallery-active .gallery-heading > .gallery-controls { display:none; }
+.rb-gallery-content { display:flex; flex-direction:column; height:100%; min-width:0; }
+.rb-gallery-stage { flex:1; min-height:0; border-radius:20px; }
+.rb-gallery-stage .circular-gallery { border-radius:inherit; }
+.rb-gallery-stage [data-gallery-close],.rb-gallery-stage .circular-gallery-caption { display:none; }
+.rb-gallery-stage .circular-gallery:focus-visible { outline:3px solid var(--blue-ink); outline-offset:-4px; }
+.rb-gallery-controls { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px; padding-top:8px; }
+.rb-gallery-controls button { min-height:44px; padding:9px 16px; border:1px solid var(--line); border-radius:999px; background:var(--s); color:var(--t); font:600 .875rem/1.4 var(--p); }
+.rb-gallery-controls button:hover { border-color:var(--b); color:var(--blue-ink); }
+.rb-gallery-controls button:focus-visible { outline:3px solid var(--blue-ink); outline-offset:3px; }
+.rb-gallery-controls span { min-width:3.5em; text-align:center; color:var(--m); font-size:.875rem; }
+.rb-gallery-controls .rb-gallery-preview { color:var(--blue-ink); }
+.rb-gallery-caption { margin:12px auto 0; min-height:3.4em; max-width:76ch; padding-inline:18px; color:var(--m); font-size:.875rem; line-height:1.65; text-align:center; }
+@media print {
+  .rb-gallery-host { display:none!important; }
+  .rb-gallery-active > .gallery-track { display:block; }
+}

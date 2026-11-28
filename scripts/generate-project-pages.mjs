@@ -70,6 +70,7 @@ for (const p of projects) {
 <link rel="stylesheet" href="../intro.css?v=professional-20261123">
 <link rel="stylesheet" href="../project-details.css?v=professional-20261123">
 <link rel="stylesheet" href="../project-gallery.css?v=professional-20261123">
+<link rel="stylesheet" href="../assets/galaxy/enhancements.css?v=react-bits-20261128">
 </head>
 <body class="page-project-detail" data-project-id="${esc(p.id)}">
 ${decor}
@@ -95,13 +96,14 @@ ${footer}
 <script src="../main.js?v=professional-20261123"></script>
 <script src="../assets/vendor/gsap/gsap.min.js"></script>
 <script src="../assets/vendor/gsap/ScrollTrigger.min.js"></script>
-<script src="../intro.js?v=professional-20261123"></script>
-<script src="../effects.js?v=professional-20261123"></script>
+<script src="../intro.js?v=react-bits-20261128"></script>
+<script src="../effects.js?v=react-bits-20261128"></script>
 <script src="../project-gallery.js?v=professional-20261123"></script>
 <script src="../appearance.js?v=pht-schedule-20261122"></script>
 <script src="../duck.js?v=duck-sounds-20261121"></script>
 <script src="../sky.js?v=day-night-20261121"></script>
 <script type="module" src="../galaxy-wallpaper.js?v=galaxy-20261122"></script>
+<script type="module" src="../react-bits-enhancements.js?v=react-bits-20261128"></script>
 </body>
 </html>
 `;

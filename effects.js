@@ -41,7 +41,7 @@
     return rect.width > 0 && rect.height > 0;
   };
   // intro.js is the sole entrance owner for Home's copy and portrait.
-  const allowed = element => !element.closest(protectedSelector) && !element.querySelector('.duck-trigger') &&
+  const allowed = element => !element.closest('[data-rb-motion-owner]') && !element.closest(protectedSelector) && !element.querySelector('.duck-trigger') &&
     !(document.body.classList.contains('page-home') && element.closest('.hero-copy'));
   const rememberStyle = element => {
     const saved = {};
@@ -124,7 +124,7 @@
     scanFrame = null;
     if (!running || document.hidden) return;
     records.forEach(record => {
-      if (!layoutVisible(record.element)) finish(record, record.state === 'active');
+      if (!allowed(record.element) || !layoutVisible(record.element)) finish(record, record.state === 'active');
     });
     const candidates = [...document.querySelectorAll(candidateSelector)].filter(allowed);
     // Avoid animating both a parent and its nested heading or card.
@@ -188,6 +188,10 @@
     requestProgress();
   };
   const onLayout = () => { requestScan(); requestProgress(); };
+  const onMotionOwnership = () => {
+    records.forEach(record => { if (!allowed(record.element)) finish(record); });
+    requestScan();
+  };
   const resetEngine = () => {
     records.forEach(record => finish(record));
     intersection?.disconnect();
@@ -238,6 +242,7 @@
     window.addEventListener('hashchange', onHash);
     document.addEventListener('focusin', onFocus);
     document.addEventListener('visibilitychange', onVisibility);
+    document.addEventListener('portfolio:motion-ownership', onMotionOwnership);
     reduceMotion.addEventListener('change', resetEngine);
     desktop.addEventListener('change', onLayout);
     if ('ResizeObserver' in window) {
@@ -261,6 +266,7 @@
     window.removeEventListener('hashchange', onHash);
     document.removeEventListener('focusin', onFocus);
     document.removeEventListener('visibilitychange', onVisibility);
+    document.removeEventListener('portfolio:motion-ownership', onMotionOwnership);
     reduceMotion.removeEventListener('change', resetEngine);
     desktop.removeEventListener('change', onLayout);
     contentSize?.disconnect();

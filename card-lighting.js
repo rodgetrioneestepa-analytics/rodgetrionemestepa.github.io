@@ -5,7 +5,7 @@
   if (!main) return;
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const selector = '.project-card,.cert-card';
+  const selector = '.project-card,.cert-card:not([data-rb-spotlight])';
   let active = null;
   let frame = null;
   let point = null;

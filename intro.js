@@ -47,7 +47,7 @@
     if (!document.body.classList.contains('page-home') || reduce.matches || document.hidden || !gsap?.timeline || window.scrollY > 100 || (location.hash && location.hash !== '#main')) return;
     const copy = document.querySelector('.hero-copy');
     if (!copy) return;
-    const heading = [...copy.querySelectorAll('h1 > span')];
+    const heading = [...copy.querySelectorAll('h1:not([data-rb-split]) > span')];
     const subtitle = copy.querySelector('.hi');
     const description = copy.querySelector('.lead');
     const actions = [...copy.querySelectorAll('.row > a')];
