@@ -4,6 +4,8 @@ The portfolio remains a static HTML/CSS/JavaScript website. Small React islands 
 
 ## Solar System
 
+Update: the decorative contact Sun, planets, orbital paths and local star effects were removed at the owner's request. The existing social logos, links and their independent hover/focus behavior remain. The following paragraph records the earlier implementation.
+
 The former contact decoration had orbit outlines without a distinct Sun and planetary system. Its responsive rule also froze the social-link orbits below 1,200px. The contact section now has a glowing Sun, four slow decorative planetary revolutions, orbital paths, twinkling stars and an occasional meteor in dark mode. Desktop social links orbit independently and pause individually on hover or keyboard focus. Narrow layouts keep their contact targets stationary.
 
 The existing daytime scenery remains. Decorative layers use `pointer-events:none` below the text and real links. An Intersection Observer suspends the contact scene offscreen; wallpaper suspension and reduced motion also stop its animations. No JavaScript rendering loop was added.
