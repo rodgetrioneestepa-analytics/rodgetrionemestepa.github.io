@@ -93,7 +93,7 @@ p { text-wrap: pretty; }
 .hero { position: relative; isolation: isolate; }
 .hero::before { content: ''; position: absolute; inset: 20px 0; z-index: -1; pointer-events: none; opacity: .18; background-image: radial-gradient(#7baaf7 1px, transparent 1px); background-size: 22px 22px; mask-image: linear-gradient(90deg, #000, transparent 72%); }
 .page-projects main > section { isolation: isolate; }
-.page-projects main > section::before { content: ''; position: absolute; inset: 0 0 auto; height: 400px; z-index: -1; pointer-events: none; opacity: .27; background-image: linear-gradient(#d2e3fc 1px, transparent 1px), linear-gradient(90deg, #d2e3fc 1px, transparent 1px); background-size: 44px 44px; mask-image: linear-gradient(#000, transparent); }
+.page-projects .page-decor::after { content: none; }
 .hero-eyebrow { display: inline-flex; align-items: center; gap: 11px; padding: 7px 12px; border: 1px solid #dce7f7; border-radius: 999px; background: rgb(255 255 255 / .85); color: #4c5b71; font-size: .8125rem; line-height: 1.5; font-weight: 500; letter-spacing: .04em; margin-bottom: 25px; }
 .hero-eyebrow::before { content: ''; display: block; width: 41px; height: 7px; border-radius: 4px; background: linear-gradient(90deg, #4285f4 0 23%, transparent 23% 26%, #ea4335 26% 49%, transparent 49% 52%, #fbbc05 52% 75%, transparent 75% 78%, #34a853 78%); }
 .hero-eyebrow > span { display: none; }

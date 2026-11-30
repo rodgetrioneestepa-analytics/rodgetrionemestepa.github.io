@@ -5,13 +5,13 @@ const method = (name, role) => ({ name, role });
 const source = (name, role, link = '') => ({ name, role, link });
 const linkedin = 'https://www.linkedin.com/in/rodge-trione-estepa/';
 window.CATEGORIES=[
-  ['new-projects','New projects'],['certificates','Certificates'],['certifications','Certifications'],
-  ['internships','Internships'],['case-studies','Case studies'],['competitions','Competitions']
+  ['new-projects','Projects'],['certificates','Certificates'],['certifications','Certifications'],
+  ['internships','Internships'],['competitions','Competitions']
 ];
 window.PROJECTS=[
   {
     id:'metricast', category:'new-projects', featured:true, detailsUrl:'projects/metricast.html',
-    kind:'Academic project · Restaurant analytics', title:'METRICAST',
+    kind:'Capstone Project · Restaurant analytics', title:'METRICAST',
     summary:'A restaurant analytics and forecasting project connecting POS data preparation with sales, product and operational insights.',
     image:'assets/projects/metricast-reference.webp',
     imageAlt:'METRICAST data-management interface showing related transaction, product-sales and payment CSV imports.',
@@ -77,19 +77,31 @@ window.PROJECTS=[
     image:'assets/projects/faostat-dashboard.webp',
     imageAlt:'Asian Agricultural Production Overview dashboard with production trends, regional comparisons, yield indicators and a country map.',
     imageFit:'cover',
-    tools:[tool('Google Looker Studio / Data Studio','looker','Interactive dashboard authoring, visual reporting and filters.')],
+    tools:[
+      tool('Google Looker Studio / Data Studio','looker','Interactive dashboard authoring, visual reporting and filters.'),
+      tool('Python','python','Preparing agricultural data, comparing forecasting models and exporting dashboard tables.'),
+      tool('Google Colab / Jupyter Notebook','jupyter','Notebook environment for the predictive analysis and export workflow.','yellow'),
+      tool('pandas','data','Reading CSV/XLSX data, validating country-year records, grouping tables and exporting CSV results.','green'),
+      tool('NumPy','data','Numerical calculations, linear trend fitting and forecast error measures.'),
+      tool('Matplotlib','code','Plotting historical patterns, forecasts and model comparisons.','red'),
+      tool('statsmodels','code','Fitting and forecasting ARIMA models from annual rice-production histories.'),
+      tool('openpyxl','data','Declared notebook dependency supporting XLSX input in the pandas workflow.','green')
+    ],
     methods:[
       method('Data Visualization','Charts, maps and filters for comparing countries, regions and commodities.'),
       method('Descriptive Statistics','Summarizing production, yield, harvested area and livestock indicators.'),
       method('Agricultural Data Analysis','Comparing Asian agricultural indicators across 1961–2024.'),
-      method('Forecasting','Presenting regional and country rice forecasts for 2025–2027.'),
-      method('Forecast Evaluation','Comparing holdout MAE and RMSE with a naive baseline.')
+      method('Forecasting','Comparing Naïve, drift, linear trend and ARIMA candidates for 2025–2027 rice forecasts.'),
+      method('Forecast Evaluation','Comparing MAE and RMSE on a reserved 2022–2024 chronological test with a Naïve baseline.'),
+      method('ARIMA Modeling','Comparing ARIMA(1,1,0), ARIMA(0,1,1) and ARIMA(1,1,1) with drift.'),
+      method('Rolling-Origin Validation','Selecting models using seven development cutoffs from 2012–2018 while keeping the final test separate.'),
+      method('Bottom-Up Regional Reconciliation','Summing country forecasts into five regional totals and checking that both views agree.')
     ],
     dataSources:[source('FAO FAOSTAT','Crops and Livestock Products data; FAOSTAT is the data source, while Looker Studio is the dashboard tool.','https://www.fao.org/faostat/en/#data/QCL')],
     details:{
       built:'A multi-page agricultural dashboard covering Asian countries and regions, with production, yield, harvested area, livestock, descriptive-statistics and forecasting views.',
       why:'To make long-term agricultural patterns easier to compare across countries, regions and commodities.',
-      how:'The dashboard organizes FAOSTAT indicators into filtered charts, maps and summary views. Its forecast pages compare regional and country rice projections with historical observations and holdout error measures.',
+      how:'The dashboard organizes FAOSTAT indicators into filtered charts, maps and summary views. A Python notebook in Google Colab uses pandas and NumPy to prepare annual rice-production histories, Matplotlib to plot results, and statsmodels to compare ARIMA candidates with Naïve, drift and linear trend models. Rolling-origin development selects models before a separate 2022–2024 test; the models are then refitted through 2024 for 2025–2027 forecasts. Country forecasts are reconciled to regional totals and exported as separate CSV tables for Looker Studio.',
       learned:'I learned to compare indicators using consistent definitions and to examine forecast error rather than treat a projection as certainty.'
     },
     link:'https://datastudio.google.com/reporting/c5fa71ea-7072-4c0c-bf98-9d022484a28d', linkLabel:'Open dashboard', contactLink:linkedin

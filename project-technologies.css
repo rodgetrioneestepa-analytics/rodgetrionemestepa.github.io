@@ -1,11 +1,11 @@
 /* Verified project technology, method, and source details within existing cards. */
 #featured,
-.page-projects [role="tabpanel"] > .grid {
+.page-projects [role="tabpanel"] .grid {
   align-items: stretch;
   grid-auto-rows: 1fr;
 }
 
-.page-projects [role="tabpanel"] > .grid:has(.more[aria-expanded="true"]) {
+.page-projects [role="tabpanel"] .grid:has(.project-quick[aria-expanded="true"]) {
   align-items: start;
   grid-auto-rows: auto;
 }
@@ -13,6 +13,45 @@
 .project-card .body {
   display: flex;
   flex-direction: column;
+}
+
+.page-projects .project-card > .prev {
+  flex: none;
+  aspect-ratio: 16 / 9;
+}
+
+.page-projects .project-card .project-real-preview > a,
+.page-projects .project-card .project-real-preview img {
+  height: 100%;
+}
+
+.page-projects .project-card .project-summary {
+  min-block-size: 3lh;
+}
+
+@media (721px <= width <= 920px), (width <= 410px) {
+  .page-projects .project-card .kind,
+  .page-projects .project-card .body > h3 {
+    min-block-size: 2lh;
+  }
+}
+
+@media (721px <= width <= 920px), (width <= 480px) {
+  .page-projects .project-card .project-summary {
+    min-block-size: 4lh;
+  }
+}
+
+@media (width <= 350px) {
+  .page-projects .project-card .project-summary {
+    min-block-size: 6lh;
+  }
+
+  .page-projects main .project-card-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    min-block-size: 120px;
+  }
 }
 
 .project-card .body > .more {

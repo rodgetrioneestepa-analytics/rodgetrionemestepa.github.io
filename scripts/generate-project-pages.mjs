@@ -13,7 +13,7 @@ const safe = value => { try { const url=new URL(value); return url.protocol==='h
 const local = value => '../'+value;
 const image = (src,caption,width,height,alt=caption) => ({src,caption,width,height,alt});
 const metadata = {
-  metricast:{route:'metricast.html',label:'METRICAST',context:'Academic project',cover:[1280,630],gallery:[
+  metricast:{route:'metricast.html',label:'METRICAST',context:'Capstone Project',cover:[1280,630],gallery:[
     image('assets/projects/metricast-reference.webp','Data-management reference showing the three related POS import files.',1280,630),
     image('assets/projects/metricast/sales-trends.webp','Sales trends, sales channels, and an actual-versus-predicted chart in the supplied interface.',1919,942),
     image('assets/projects/metricast/sales-forecast.webp','Forecast controls, a selected horizon, and an uncertainty band in the supplied interface.',1918,942)

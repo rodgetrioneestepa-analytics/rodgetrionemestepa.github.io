@@ -60,7 +60,7 @@ const card=(p,full)=>{
   const live=externalUrl(p.link);
   return `<article class="card project-card${p.imageFit==='cover'?' project-preview-fill':''}" id="${esc(p.id)}">
 ${p.image?`<figure class="prev project-real-preview"><a href="${esc(p.image)}" target="_blank" rel="noopener" aria-label="Open reference image for ${esc(p.title)}"><img src="${esc(p.image)}" alt="${esc(p.imageAlt||p.title)}" loading="lazy" decoding="async"></a></figure>`:p.preview?`<figure class="prev">${ART[p.preview]||''}${p.concept?'<span class="badge">Concept illustration</span>':''}</figure>`:''}
-<div class="body"><p class="kind">${esc(p.kind)}</p><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>
+<div class="body"><p class="kind">${esc(p.kind)}</p><h3>${esc(p.title)}</h3><p class="project-summary">${esc(p.summary)}</p>
 <p class="project-tools-label">Tools &amp; Technologies Used</p><ul class="project-tool-chips" aria-label="Prominent tools and platforms">${tools.slice(0,4).map(t=>chip(t,'code')).join('')}${tools.length>4?`<li class="tech-chip tech-more" aria-label="${tools.length-4} more tools in project details">+${tools.length-4} More</li>`:''}</ul>
 <div class="project-card-actions"><a class="more project-detail-link" href="${esc(detailUrl)}" aria-label="View details: ${esc(p.title)}">View Details</a>${live?`<a class="project-live-link" href="${esc(live)}" target="_blank" rel="noopener noreferrer">${esc(p.linkLabel||'Live demo')}</a>`:''}</div>
 ${full?`<button class="more project-quick" type="button" aria-expanded="false" aria-controls="ov-${esc(p.id)}" aria-label="Quick overview: ${esc(p.title)}" data-project-title="${esc(p.title)}" data-open-label="Quick overview" data-close-label="Close overview">Quick overview</button><div class="ov" id="ov-${esc(p.id)}" hidden>${projectDetails(p)}</div>`:''}
@@ -83,7 +83,7 @@ if(tabs){
   panels.innerHTML=C.map(([id,n])=>{
     if(id==='certificates')return `<div role="tabpanel" id="p-certificates" aria-labelledby="t-certificates" tabindex="0" hidden><section class="certificate-gallery" id="certifications-trainings" aria-labelledby="certifications-title"><h2 id="certifications-title">Certifications &amp; Trainings</h2><p>A collection of my learning experiences, completed courses, and professional development activities.</p><ul class="cert-fallback">${certificates.map(c=>`<li><a href="${esc(c.image)}" target="_blank" rel="noopener">${esc(c.title)}</a></li>`).join('')}</ul></section></div>`;
     const l=P.filter(p=>p.category===id);
-    return `<div role="tabpanel" id="p-${id}" aria-labelledby="t-${id}" tabindex="0" hidden>${l.length?`<div class="grid">${l.map(p=>card(p,1)).join('')}</div>`:`<div class="empty"><h3>No ${n.toLowerCase()} yet</h3><p>Nothing has been added to this category yet. Take a look at New projects, or check back later.</p></div>`}</div>`}).join('');
+    return `<div role="tabpanel" id="p-${id}" aria-labelledby="t-${id}" tabindex="0" hidden>${l.length?`<div class="grid">${l.map(p=>card(p,1)).join('')}</div>`:`<div class="empty"><h3>No ${n.toLowerCase()} yet</h3><p>Browse Projects or check back later.</p></div>`}</div>`}).join('');
   const T=$$('[role=tab]',tabs);
   const pick=(id,focus,updateHash=false)=>{T.forEach(t=>{const on=t.id==='t-'+id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;if(on&&focus)t.focus()});if(updateHash)history.replaceState(null,'','#'+id)};
   tabs.addEventListener('click',e=>{const t=e.target.closest('[role=tab]');if(t)pick(t.id.slice(2),false,true)});
