@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sandbox = { window:{} };
-vm.runInNewContext(await fs.readFile(path.join(root,'projects.js'),'utf8'),sandbox);
+vm.runInNewContext(await fs.readFile(path.join(root,'js/data/projects.js'),'utf8'),sandbox);
 const projects = sandbox.window.PROJECTS;
 const shell = await fs.readFile(path.join(root,'projects.html'),'utf8');
 const esc = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -20,8 +20,8 @@ const metadata = {
   ],features:[['Related POS imports','Transaction, product-sales, and payment records are brought into the same workspace.'],['Performance views','Sales, product, customer, and operational views organize the reference information.'],['Forecast review','Forecast charts and error measures support a more careful interpretation of predictions.']]},
   'jru-library-assist':{route:'jru-library-rag.html',label:'JRU Library Assist',context:'Academic project',cover:[1280,720],gallery:[
     image('assets/projects/jru-library-assist.webp','The desktop application answers a library-hours question and shows its sources.',1280,720),
-    image('library-assist-live-citations.jpg','An OPAC answer with an expanded source passage in the desktop interface.',1280,720),
-    image('library-assist-live-mobile.jpg','The same source-supported OPAC answer in the mobile interface.',390,844)
+    image('assets/projects/library-assist-live-citations.jpg','An OPAC answer with an expanded source passage in the desktop interface.',1280,720),
+    image('assets/projects/library-assist-live-mobile.jpg','The same source-supported OPAC answer in the mobile interface.',390,844)
   ],features:[['Natural-language questions','A conversational interface covers hours, borrowing, renewals, resources, and library policies.'],['Visible supporting sources','Retrieved passages and citations connect an answer to its supporting library information.'],['Source-support fallback','Requests without enough source support receive a fallback response.']]},
   'faostat-dashboard':{route:'faostat.html',label:'FAOSTAT Dashboard',context:'Academic project',cover:[900,1600],gallery:[
     image('assets/projects/faostat-dashboard.webp','Asian Agricultural Production Overview, showing charts, comparisons, indicators, and a country map.',900,1600)
@@ -56,20 +56,20 @@ for (const p of projects) {
 <meta name="theme-color" content="#F8FAFC">
 <link rel="icon" href="../assets/duck-favicon.png" type="image/png"><link rel="apple-touch-icon" href="../assets/duck-touch-icon.png">
 <link rel="canonical" href="https://rodgetrioneestepa-analytics.github.io/rodgetrionemestepa.github.io/projects/${meta.route}">
-<script src="../theme-schedule.js?v=pht-schedule-20261122"></script>
-<script src="../intro-boot.js?v=professional-20261123"></script>
+<script src="../js/core/theme-schedule.js?v=pht-schedule-20261122"></script>
+<script src="../js/animations/intro-boot.js?v=professional-20261123"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=logo-photos-20261121">
-<link rel="stylesheet" href="../appearance.css?v=celestial-hover-20261121">
-<link rel="stylesheet" href="../duck.css?v=yellow-quack-20261121">
-<link rel="stylesheet" href="../sky.css?v=day-night-20261121">
-<link rel="stylesheet" href="../modern.css?v=professional-20261123">
+<link rel="stylesheet" href="../css/base/styles.css?v=logo-photos-20261121">
+<link rel="stylesheet" href="../css/components/appearance.css?v=celestial-hover-20261121">
+<link rel="stylesheet" href="../css/components/duck.css?v=yellow-quack-20261121">
+<link rel="stylesheet" href="../css/animations/sky.css?v=day-night-20261121">
+<link rel="stylesheet" href="../css/pages/modern.css?v=professional-20261123">
 <link rel="stylesheet" href="../assets/galaxy/galaxy.css?v=galaxy-20261122">
-<link rel="stylesheet" href="../galaxy-wallpaper.css?v=galaxy-20261122">
-<link rel="stylesheet" href="../intro.css?v=professional-20261123">
-<link rel="stylesheet" href="../project-details.css?v=professional-20261123">
-<link rel="stylesheet" href="../project-gallery.css?v=professional-20261123">
+<link rel="stylesheet" href="../css/animations/galaxy-wallpaper.css?v=galaxy-20261122">
+<link rel="stylesheet" href="../css/animations/intro.css?v=professional-20261123">
+<link rel="stylesheet" href="../css/pages/project-details.css?v=professional-20261123">
+<link rel="stylesheet" href="../css/components/project-gallery.css?v=professional-20261123">
 <link rel="stylesheet" href="../assets/galaxy/enhancements.css?v=react-bits-20261128">
 </head>
 <body class="page-project-detail" data-project-id="${esc(p.id)}">
@@ -93,17 +93,17 @@ ${gallery}
 </div>
 </main>
 ${footer}
-<script src="../main.js?v=professional-20261123"></script>
+<script src="../js/core/main.js?v=professional-20261123"></script>
 <script src="../assets/vendor/gsap/gsap.min.js"></script>
 <script src="../assets/vendor/gsap/ScrollTrigger.min.js"></script>
-<script src="../intro.js?v=react-bits-20261128"></script>
-<script src="../effects.js?v=react-bits-20261128"></script>
-<script src="../project-gallery.js?v=professional-20261123"></script>
-<script src="../appearance.js?v=pht-schedule-20261122"></script>
-<script src="../duck.js?v=duck-sounds-20261121"></script>
-<script src="../sky.js?v=day-night-20261121"></script>
-<script type="module" src="../galaxy-wallpaper.js?v=galaxy-20261122"></script>
-<script type="module" src="../react-bits-enhancements.js?v=react-bits-20261128"></script>
+<script src="../js/animations/intro.js?v=react-bits-20261128"></script>
+<script src="../js/animations/effects.js?v=react-bits-20261128"></script>
+<script src="../js/components/project-gallery.js?v=professional-20261123"></script>
+<script src="../js/core/appearance.js?v=pht-schedule-20261122"></script>
+<script src="../js/components/duck.js?v=duck-sounds-20261121"></script>
+<script src="../js/animations/sky.js?v=day-night-20261121"></script>
+<script type="module" src="../js/animations/galaxy-wallpaper.js?v=galaxy-20261122"></script>
+<script type="module" src="../js/animations/react-bits-enhancements.js?v=react-bits-20261128"></script>
 </body>
 </html>
 `;

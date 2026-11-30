@@ -2,13 +2,11 @@
 
 The portfolio remains a static HTML/CSS/JavaScript website. Small React islands enhance existing content without replacing the duck, audio, project data, certificate data, native dialogs or navigation.
 
-## Solar System
+## Contact motion and night scenery
 
-Update: the decorative contact Sun, planets, orbital paths and local star effects were removed at the owner's request. The existing social logos, links and their independent hover/focus behavior remain. The following paragraph records the earlier implementation.
+The contact area retains the Gmail, LinkedIn, and GitHub links. Their independent desktop orbits pause on hover or keyboard focus. Narrow layouts keep contact targets stationary, and reduced-motion preferences stop the orbits.
 
-The former contact decoration had orbit outlines without a distinct Sun and planetary system. Its responsive rule also froze the social-link orbits below 1,200px. The contact section now has a glowing Sun, four slow decorative planetary revolutions, orbital paths, twinkling stars and an occasional meteor in dark mode. Desktop social links orbit independently and pause individually on hover or keyboard focus. Narrow layouts keep their contact targets stationary.
-
-The existing daytime scenery remains. Decorative layers use `pointer-events:none` below the text and real links. An Intersection Observer suspends the contact scene offscreen; wallpaper suspension and reduced motion also stop its animations. No JavaScript rendering loop was added.
+The decorative contact Sun, planets, paths, and local star effects were removed on November 28, 2026. The site-wide night planets and stars remain part of the sky scenery. The contact visibility observer in `js/animations/contact-solar.js` only pauses the social-link animation when the section is offscreen.
 
 ## Components and source
 

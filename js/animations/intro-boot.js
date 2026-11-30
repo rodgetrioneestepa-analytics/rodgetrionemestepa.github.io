@@ -4,7 +4,7 @@
   if (window.PortfolioIntro) return;
   const root = document.documentElement;
   const key = 'portfolio-intro-seen-v1';
-  const assetBase = document.currentScript?.src || document.baseURI;
+  const assetBase = document.currentScript?.src ? new URL('../../', document.currentScript.src) : document.baseURI;
   const preview = new URL(document.URL || document.baseURI).searchParams.get('intro') === 'preview';
   let active = false;
   try {

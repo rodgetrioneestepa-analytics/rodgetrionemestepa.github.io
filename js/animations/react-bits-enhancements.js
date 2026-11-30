@@ -16,7 +16,7 @@ const start = () => {
   if (destroyed || suspended || loading || dispose) return;
   loading = true;
   const token = ++generation;
-  modulePromise ??= import('./assets/galaxy/enhancements.js?v=react-bits-20261128');
+  modulePromise ??= import('../../assets/galaxy/enhancements.js?v=react-bits-20261128');
   modulePromise.then(module => {
     if (token !== generation || destroyed || suspended) return;
     const cleanups = [];
