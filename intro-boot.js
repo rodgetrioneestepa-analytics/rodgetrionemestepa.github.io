@@ -80,7 +80,7 @@
   root.classList.add('intro-pending');
   root.dataset.intro = 'pending';
   // Also works when the later animation script or its vendor library cannot load.
-  timeout = window.setTimeout(() => api.cancel ? api.cancel('timeout') : complete('timeout'), 4500);
+  timeout = window.setTimeout(() => api.cancel ? api.cancel('timeout') : complete('timeout'), 7500);
   window.addEventListener('pagehide', onHide);
   if (api.ready) mount();
   else document.addEventListener('DOMContentLoaded', onReady, { once: true });

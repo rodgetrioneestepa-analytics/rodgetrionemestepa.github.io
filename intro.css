@@ -7,7 +7,7 @@
   z-index: 118;
   background: var(--bg, #f8fafc);
   pointer-events: none;
-  animation: intro-safety-exit 0s 5s forwards;
+  animation: intro-safety-exit 0s 8s forwards;
 }
 .intro-overlay {
   position: fixed;
@@ -20,7 +20,7 @@
   background: radial-gradient(ellipse at 30% 20%, #4285f414, transparent 48%),
     radial-gradient(ellipse at 75% 80%, #34a8530c, transparent 46%), var(--bg, #f8fafc);
   color: var(--t, #202124);
-  animation: intro-safety-exit 0s 5s forwards;
+  animation: intro-safety-exit 0s 8s forwards;
 }
 .intro-content { text-align: center; }
 .intro-duck {

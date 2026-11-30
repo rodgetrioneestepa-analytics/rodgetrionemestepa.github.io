@@ -8,6 +8,7 @@
   let exit = null;
   let homeTimeline = null;
   let quackEntrance = null;
+  let holdTimer = null;
   let finishRequested = false;
   let homeStarted = false;
   let destroyed = false;
@@ -87,6 +88,8 @@
     } catch { stopHome(); }
   };
   const release = reason => {
+    if (holdTimer !== null) window.clearTimeout(holdTimer);
+    holdTimer = null;
     wobble?.kill();
     exit?.kill();
     quackEntrance?.kill();
@@ -113,7 +116,7 @@
     const duck = overlay.querySelector('.intro-duck');
     try {
       exit = gsap.timeline({ onComplete: () => release('ready') });
-      // At a repeat boundary the illustration is centered; one small final nod.
+      // Ease from the current wobble angle into one small final nod.
       exit.to(duck, { rotation: 3, duration: .11, ease: 'sine.out' })
         .to(duck, { rotation: 0, duration: .15, ease: 'sine.inOut' })
         .to(overlay, { opacity: 0, duration: .22, ease: 'power1.out' }, '-=.04');
@@ -156,7 +159,10 @@
     const duck = overlay.querySelector('.intro-duck');
     const quack = overlay.querySelector('.intro-quack');
     quackEntrance = gsap.fromTo(quack, { opacity: .2, y: 8 }, { opacity: 1, y: 0, duration: .42, ease: 'back.out(1.25)' });
-    wobble = gsap.timeline({ repeat: -1, onRepeat: () => { if (finishRequested) finish(); } });
+    wobble = gsap.timeline({ repeat: -1, onRepeat: () => {
+      // Start the extra time at the same repeat boundary that used to begin the exit.
+      if (finishRequested && holdTimer === null) holdTimer = window.setTimeout(finish, 3000);
+    } });
     wobble.to(duck, { rotation: -8, duration: .16, ease: 'sine.inOut' })
       .to(duck, { rotation: 8, duration: .25, ease: 'sine.inOut' })
       .to(duck, { rotation: 0, duration: .18, ease: 'sine.inOut' });
