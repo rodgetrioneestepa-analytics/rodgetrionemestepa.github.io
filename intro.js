@@ -1,4 +1,4 @@
-/* First-entry overlay and a single, finite homepage entrance. */
+/* First-entry overlay and one-time page entrances. */
 (() => {
   'use strict';
   const api = window.PortfolioIntro;
@@ -44,7 +44,19 @@
   const startHome = () => {
     if (homeStarted || destroyed) return;
     homeStarted = true;
-    if (!document.body.classList.contains('page-home') || reduce.matches || document.hidden || !gsap?.timeline || window.scrollY > 100 || (location.hash && location.hash !== '#main')) return;
+    if (reduce.matches || document.hidden || !gsap?.timeline || window.scrollY > 100 || (location.hash && location.hash !== '#main')) return;
+    const aboutName = document.body.classList.contains('page-about') && document.querySelector('.about-name');
+    if (aboutName) {
+      homeSaved = remember([aboutName]);
+      try {
+        homeTimeline = gsap.timeline({ onComplete: stopHome });
+        homeTimeline.fromTo(aboutName, { opacity: .72, y: 8 }, { opacity: 1, y: 0, duration: .52, ease: 'power2.out' });
+        homeBound = true;
+        document.addEventListener('visibilitychange', onVisibility);
+      } catch { stopHome(); }
+      return;
+    }
+    if (!document.body.classList.contains('page-home')) return;
     const copy = document.querySelector('.hero-copy');
     if (!copy) return;
     const heading = [...copy.querySelectorAll('h1:not([data-rb-split]) > span')];

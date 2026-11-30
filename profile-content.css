@@ -1,0 +1,68 @@
+/* Home and About content within the existing portrait layout. */
+.page-home .profile-hero .profile-role {
+  max-inline-size: 33ch;
+  margin-inline: auto;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.page-home .profile-accent,
+.page-about .about-role {
+  color: var(--blue-ink);
+}
+
+.page-about .about-intro .about-name {
+  font-size: clamp(2.85rem, 6vw, 4.75rem) !important;
+  text-wrap: balance;
+}
+
+.about-role {
+  max-inline-size: 55ch;
+  margin-block-start: 18px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.about-tagline {
+  margin-block-start: 10px;
+  font-weight: 500;
+}
+
+.about-description {
+  max-inline-size: 65ch;
+  margin-block-start: 24px;
+  color: var(--m);
+  line-height: 1.8;
+}
+
+.about-description p + p { margin-block-start: 14px; }
+
+.page-about .interest-cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+}
+
+.page-about .interest-cards > div { padding: clamp(18px, 2vw, 24px); }
+.page-about .interest-cards h3 { min-block-size: 3lh; }
+.page-about .interest-cards p { line-height: 1.65; }
+
+.page-about .rb-work-stack .rb-work-card {
+  min-height: 0;
+  padding: clamp(20px, 3vw, 30px);
+}
+
+.page-about .rb-work-step p { max-width: 70ch; }
+
+@media (width <= 1120px) {
+  .page-about .interest-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-about .interest-cards h3 { min-block-size: 2lh; }
+}
+
+@media (width <= 560px) {
+  .page-about .interest-cards { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-about .interest-cards > div { transition: none; }
+  .page-about .interest-cards > div:hover { transform: none; }
+}
