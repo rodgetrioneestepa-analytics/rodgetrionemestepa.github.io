@@ -1,6 +1,7 @@
 /* Project content lives here. Tools, methods and data sources stay separate. */
 (() => {
 const tool = (name, icon, role, tone = 'blue') => ({ name, icon, role, tone });
+const categorizedTool = (category, name, icon, role, tone) => ({ ...tool(name, icon, role, tone), category });
 const method = (name, role) => ({ name, role });
 const source = (name, role, link = '') => ({ name, role, link });
 const linkedin = 'https://www.linkedin.com/in/rodge-trione-estepa/';
@@ -16,11 +17,32 @@ window.PROJECTS=[
     image:'assets/projects/metricast-reference.webp',
     imageAlt:'METRICAST data-management interface showing related transaction, product-sales and payment CSV imports.',
     tools:[
-      tool('Python','python','Sales forecasting and data analysis.'),
-      tool('CSV / POS Data Processing','data','Importing and preparing related restaurant transaction records.','green')
+      categorizedTool('Frontend','React','code','Builds the interactive dashboard and analytics interface.'),
+      categorizedTool('Frontend','TypeScript','code','Types the React interface, REST API, and shared data contracts.','green'),
+      categorizedTool('Backend','Express','code','Serves the versioned REST API.','yellow'),
+      categorizedTool('Database','PostgreSQL & SQL','sql','Stores relational business data. SQL migrations and queries define the schema and calculate aggregates.','green'),
+      categorizedTool('Frontend','HTML & CSS','code','Provide the browser entry page and stylesheet for the React client.'),
+      categorizedTool('Frontend','Tailwind CSS','code','Styles the responsive dashboard and dark theme.'),
+      categorizedTool('Frontend','React Router','code','Handles client-side navigation.'),
+      categorizedTool('Frontend','TanStack Query & Axios','chain','Cache server data in the browser and send HTTP requests to the API.'),
+      categorizedTool('Frontend','React Hook Form & Lucide React','code','Handle form state and provide interface icons.'),
+      categorizedTool('Backend','Node.js','code','Runs the TypeScript API and coordinates the Python forecast provider.'),
+      categorizedTool('Backend','Zod','code','Validates API inputs and frontend form data.'),
+      categorizedTool('Backend','OpenAPI & Swagger UI','code','Describe the API and display its interactive documentation.'),
+      categorizedTool('Database','Prisma','database','Provides typed PostgreSQL access and manages schema migrations.','green'),
+      categorizedTool('Data Analytics','CSV / POS Data Processing','data','Uses csv-parse and validation rules to import and relate transaction, product sales, and payment records.','green'),
+      categorizedTool('Data Analytics','Recharts','method','Displays sales, product, and forecast validation charts.'),
+      categorizedTool('Predictive Forecasting','Python','python','Runs the statistical forecasting and holdout evaluation code.'),
+      categorizedTool('Predictive Forecasting','FastAPI & Uvicorn','chain','Expose the Python forecasts over HTTP and run the forecast service locally.'),
+      categorizedTool('Predictive Forecasting','NumPy','data','Prepares numeric series and computes forecast errors and residual quantiles.'),
+      categorizedTool('Predictive Forecasting','statsmodels','method','Fits weekly SARIMA and damped additive Holt–Winters models.'),
+      categorizedTool('Development & Deployment','Vite & npm','code','Build the React client and manage frontend and backend workspaces.'),
+      categorizedTool('Development & Deployment','ESLint, Vitest & Supertest','code','Lint application code and run automated unit and HTTP API tests.'),
+      categorizedTool('Development & Deployment','Git & GitHub','code','Version the source and track changes in the shared repository.'),
+      categorizedTool('Development & Deployment','Vercel','vercel','The repository configures Vercel for the frontend and Express API. The Python service requires a Python-capable runtime.')
     ],
     methods:[
-      method('Time-Series Forecasting','Reviewing future sales, transaction and demand trends.'),
+      method('Time-Series Forecasting','Uses weekly damped additive Holt–Winters for net sales and weekly SARIMA (1,1,1) × (1,0,1,7) for transaction volume, guests and product demand.'),
       method('Forecast Evaluation','Interpreting holdout results with MAPE and RMSE.'),
       method('Data Visualization','Presenting sales, product and operational patterns.'),
       method('Database Design','Organizing relationships between sales, line items and payment records.')

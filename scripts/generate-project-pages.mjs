@@ -33,6 +33,16 @@ const metadata = {
 const icons = new Set(['python','excel','powerbi','sql','looker','jupyter','flask','docker','canva','sap','vercel']);
 const icon = name => icons.has(name) ? `<img src="../assets/tools/${esc(name)}.svg" width="24" height="24" alt="" loading="lazy">` : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6h16v14H4zM8 3v6M16 3v6M8 13h8M8 17h5"/></svg>';
 const group = (title,items) => !items?.length ? '' : `<div class="detail-technology-group"><h3>${title}</h3><ul class="detail-tech-list">${items.map(item=>`<li><span class="detail-tech-icon" aria-hidden="true">${icon(item.icon)}</span><div class="detail-tech-copy"><strong>${safe(item.link)?`<a href="${esc(safe(item.link))}" target="_blank" rel="noopener noreferrer">${esc(item.name)}</a>`:esc(item.name)}</strong>${item.role?`<p>${esc(item.role)}</p>`:''}</div></li>`).join('')}</ul></div>`;
+const toolGroups = tools => {
+  if (!tools?.some(item => item.category)) return group('Tools &amp; Platforms',tools);
+  const categories = new Map();
+  for (const item of tools) {
+    const category = item.category || 'Tools & Platforms';
+    if (!categories.has(category)) categories.set(category, []);
+    categories.get(category).push(item);
+  }
+  return [...categories].map(([title,items]) => group(esc(title),items)).join('');
+};
 const headerRaw = shell.match(/<header class="top">[\s\S]*?<\/header>/)[0];
 const footerRaw = shell.match(/<footer>[\s\S]*?<\/footer>/)[0];
 const decor = shell.match(/<div class="page-decor"[\s\S]*?<a class="skip"[^>]*>Skip to content<\/a>/)[0];
@@ -85,7 +95,7 @@ ${header}
 <nav class="detail-section-nav" aria-label="On this project page"><a href="#overview">Overview</a><a href="#features">Features</a><a href="#technology">Tools &amp; technologies</a><a href="#methodology">Methodology</a><a href="#screenshots">Screenshots</a><a href="#project-links">Project links</a></nav>
 <section class="detail-section" id="overview" aria-labelledby="overview-title"><p class="section-eyebrow">The context</p><h2 id="overview-title">Project overview</h2><div class="detail-context-grid"><article class="detail-panel"><h3>What I built</h3><p class="muted">${esc(p.details.built)}</p></article><article class="detail-panel"><h3>Why I built it</h3><p class="muted">${esc(p.details.why)}</p></article></div></section>
 <section class="detail-section" id="features" aria-labelledby="features-title"><p class="section-eyebrow">The experience</p><h2 id="features-title">Key features</h2><div class="detail-feature-grid">${meta.features.map(([title,text])=>`<article class="detail-feature"><h3>${esc(title)}</h3><p>${esc(text)}</p></article>`).join('')}</div></section>
-<section class="detail-section" id="technology" aria-labelledby="technology-title"><p class="section-eyebrow">The toolkit</p><h2 id="technology-title">Tools &amp; technologies</h2>${group('Tools &amp; Platforms',p.tools)}${group('Methods &amp; Techniques',p.methods)}${group('Data Sources',p.dataSources)}</section>
+<section class="detail-section" id="technology" aria-labelledby="technology-title"><p class="section-eyebrow">The toolkit</p><h2 id="technology-title">Tools &amp; technologies</h2>${toolGroups(p.tools)}${group('Methods &amp; Techniques',p.methods)}${group('Data Sources',p.dataSources)}</section>
 <section class="detail-section" id="methodology" aria-labelledby="methodology-title"><p class="section-eyebrow">The approach</p><h2 id="methodology-title">How it works</h2><ul class="detail-method-list" aria-label="Methods">${methods}</ul><div class="detail-prose"><p>${esc(p.details.how)}</p></div><h3 style="margin-top:30px">What I learned</h3><p class="detail-learning">${esc(p.details.learned)}</p></section>
 ${gallery}
 <section class="detail-section" id="project-links" aria-labelledby="links-title"><p class="section-eyebrow">Explore further</p><h2 id="links-title">Project links</h2><div class="row">${links}</div></section>
