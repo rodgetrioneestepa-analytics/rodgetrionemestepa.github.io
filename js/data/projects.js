@@ -68,7 +68,7 @@ window.PROJECTS=[
       how:'Python prepares the FAQ workbook, splits its text into passages and embeds them with Sentence Transformers. ChromaDB retrieves the three closest passages; Groq generates an answer with citations. Flask serves the interface and API. Requests without sufficient source support receive a fallback response.',
       learned:'I learned how text preparation, chunking and retrieval quality affect whether a generated answer can be traced to its sources.'
     },
-    link:'https://jru-library-assist.vercel.app/', linkLabel:'Open application', contactLink:linkedin
+    contactLink:linkedin
   },
   {
     id:'faostat-dashboard', category:'new-projects', featured:true, detailsUrl:'projects/faostat.html',
@@ -104,7 +104,7 @@ window.PROJECTS=[
       how:'The dashboard organizes FAOSTAT indicators into filtered charts, maps and summary views. A Python notebook in Google Colab uses pandas and NumPy to prepare annual rice-production histories, Matplotlib to plot results, and statsmodels to compare ARIMA candidates with Naïve, drift and linear trend models. Rolling-origin development selects models before a separate 2022–2024 test; the models are then refitted through 2024 for 2025–2027 forecasts. Country forecasts are reconciled to regional totals and exported as separate CSV tables for Looker Studio.',
       learned:'I learned to compare indicators using consistent definitions and to examine forecast error rather than treat a projection as certainty.'
     },
-    link:'https://datastudio.google.com/reporting/c5fa71ea-7072-4c0c-bf98-9d022484a28d', linkLabel:'Open dashboard', contactLink:linkedin
+    contactLink:linkedin
   },
   {
     id:'asean-dse-2026', category:'competitions', featured:true, detailsUrl:'projects/asean.html',
